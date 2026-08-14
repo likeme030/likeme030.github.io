@@ -6,7 +6,7 @@ type ProfileLink = {
 
 // 처음 만든 뒤 여기의 GitHub 아이디만 자신의 아이디로 바꾸세요.
 // 예: const githubId = "octocat";
-const githubId = "your-github-id";
+const githubId = "likeme030";
 
 export const site: {
   name: string;
