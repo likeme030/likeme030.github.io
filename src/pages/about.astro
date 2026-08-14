@@ -1,0 +1,16 @@
+---
+import { site } from "../config/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title={`소개 | ${site.title}`}>
+  <section class="max-w-3xl space-y-4">
+    <p class="text-sm font-semibold tracking-wide text-[#7a5c54]">ABOUT</p>
+    <h1 class="text-3xl font-bold tracking-tight text-stone-800">
+      {site.title}
+    </h1>
+    <p class="leading-7 text-stone-600">
+      이 사이트는 학습한 내용과 시행착오를 Markdown으로 기록하는 개인 TIL입니다.
+    </p>
+  </section>
+</BaseLayout>

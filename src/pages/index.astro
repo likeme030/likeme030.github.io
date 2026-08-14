@@ -1,0 +1,40 @@
+---
+import { getCollection } from "astro:content";
+import PostCard from "../components/PostCard.astro";
+import { site } from "../config/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime(),
+);
+---
+
+<BaseLayout title={`${site.title} | 오늘 배운 것을 기록합니다`}>
+  <section class="max-w-3xl">
+    <p class="text-sm font-semibold tracking-wide text-[#7a5c54]">
+      DEVELOPER TIL
+    </p>
+    <p class="mt-6 max-w-2xl text-lg font-bold leading-8 text-stone-600">
+      오늘 배운 것을 기록하고, 필요할 때 다시 꺼내 보는 나만의 개발 학습 노트입니다.
+    </p>
+  </section>
+
+  <section class="mt-12 max-w-3xl" aria-labelledby="recent-posts-heading">
+    <div class="border-b border-stone-300/80 pb-4">
+      <h2 id="recent-posts-heading" class="text-xl font-bold text-stone-800">
+        최신 글
+      </h2>
+    </div>
+    {
+      posts.length > 0 ? (
+        <div class="mt-6 space-y-4">
+          {posts.map((post) => <PostCard post={post} />)}
+        </div>
+      ) : (
+        <p class="mt-6 text-sm leading-6 text-stone-600">
+          아직 공개한 글이 없습니다. 첫 TIL을 추가해 보세요.
+        </p>
+      )
+    }
+  </section>
+</BaseLayout>

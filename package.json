@@ -1,0 +1,24 @@
+{
+  "name": "til-starter",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import:notion": "node scripts/run_notion_import.mjs",
+    "predev": "npm run import:notion",
+    "dev": "astro dev --host 0.0.0.0",
+    "prebuild": "npm run import:notion",
+    "build": "astro build",
+    "preview": "astro preview --host 0.0.0.0",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.1",
+    "tailwindcss": "^4.3.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.10",
+    "typescript": "^6.0.3"
+  }
+}
